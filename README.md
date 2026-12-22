@@ -2,14 +2,14 @@
 
 Linux sunucularında sistem saatini otomatik olarak senkronize etmek için hazırlanmış Bash scripti.
 
-`time-sync.sh`, Plesk kurulu Linux sunucularında Chrony (NTP) servisini yapılandırarak sunucu saatinin doğru ve güncel kalmasını sağlar.
+Linux sunucuları dahil olmak üzere birçok Linux dağıtımında Chrony (NTP) servisini yapılandırır.
 
 ## Özellikler
 
 - Otomatik işletim sistemi tespiti.
 - AlmaLinux, Rocky Linux, CentOS, Ubuntu ve Debian desteği.
 - Chrony otomatik kurulumu.
-- Türkiye saat dilimi (`Europe/Istanbul`) ayarlaması.
+- Türkiye saat dilimi (`Europe/Istanbul`).
 - Türkiye NTP sunucularının otomatik yapılandırılması.
 - NTP servisinin otomatik başlatılması.
 - Sistem açılışında otomatik senkronizasyon.
@@ -18,71 +18,71 @@ Linux sunucularında sistem saatini otomatik olarak senkronize etmek için hazı
 
 ## Desteklenen İşletim Sistemleri
 
-- AlmaLinux 8 / 9 / 10
-- Rocky Linux 8 / 9 / 10
-- CentOS 7 / 8 / Stream
-- Ubuntu 20.04+
-- Debian 11+
+- AlmaLinux
+- Rocky Linux
+- CentOS
+- Ubuntu
+- Debian
 
-## Kurulum
+## Kurulum ve Kullanım
 
-Projeyi sunucuya indirin veya `time-sync.sh` dosyasını sunucuya yükleyin.
+Scripti doğrudan GitHub üzerinden indirin ve çalıştırın:
 
 ```bash
+wget -O time-sync.sh https://raw.githubusercontent.com/OmerAti/time-sync.sh/main/time-sync.sh
 chmod +x time-sync.sh
+sudo bash time-sync.sh
 ```
 
-## Kullanım
-
-Scripti root yetkisiyle çalıştırın:
+Root kullanıcısıysanız:
 
 ```bash
-bash time-sync.sh
+wget -O time-sync.sh https://raw.githubusercontent.com/OmerAti/time-sync.sh/main/time-sync.sh && chmod +x time-sync.sh && bash time-sync.sh
 ```
-
-## Yapılandırma
-
-Varsayılan ayarlar:
-
-| Ayar | Değer |
-|---|---|
-| Saat dilimi | Europe/Istanbul |
-| Zaman servisi | Chrony |
-| NTP | pool.ntp.org |
-| Senkronizasyon | Otomatik |
-| Servis başlangıcı | Aktif |
 
 ## Kontrol Komutları
 
-Saat ve NTP durumunu kontrol etmek için:
+Sistem saatini kontrol edin:
 
 ```bash
 timedatectl status
 ```
 
-NTP kaynaklarını görüntülemek için:
+NTP kaynaklarını görüntüleyin:
 
 ```bash
 chronyc sources -v
 ```
 
-Senkronizasyon detayları:
+Senkronizasyon durumunu görüntüleyin:
 
 ```bash
 chronyc tracking
 ```
 
+## Varsayılan Yapılandırma
+
+| Ayar | Değer |
+|---|---|
+| Saat dilimi | Europe/Istanbul |
+| Zaman servisi | Chrony |
+| NTP sunucuları | 0-3.tr.pool.ntp.org |
+| Senkronizasyon | Otomatik |
+| Servis başlangıcı | Aktif |
+
 ## Gereksinimler
 
-- Root erişimi.
+- Root yetkisi.
 - İnternet bağlantısı.
-- NTP sunucularına UDP 123 çıkış erişimi.
+- UDP 123 çıkış erişimi.
 - systemd desteği.
+
+## Kaynak Kod
+
+[GitHub Repository](https://github.com/OmerAti/time-sync.sh)
+
+[time-sync.sh dosyasını görüntüle](https://github.com/OmerAti/time-sync.sh/blob/main/time-sync.sh)
 
 ## Lisans
 
 MIT License.
-
-## Katkıda Bulunma
-
-Hata bildirimleri, geliştirme önerileri ve katkılar memnuniyetle karşılanır.
